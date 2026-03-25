@@ -1,0 +1,33 @@
+import pandas as pd
+
+# 1. Création du DataFrame
+data = {
+    'Name': ['John', 'Mary', 'Bob', 'Sarah', 'Tom', 'Lisa'],
+    'Department': ['IT', 'Marketing', 'Sales', 'IT', 'Finance', 'Marketing'],
+    'Age': [30, 40, 25, 35, 45, 28],
+    'Gender': ['Male', 'Female', 'Male', 'Female', 'Male', 'Female'],
+    'Salary': [50000, 60000, 45000, 55000, 70000, 55000],
+    'Experience': [3, 7, 2, 5, 10, 4]
+}
+
+employee_df = pd.DataFrame(data)
+
+# 2. Les 3 premières lignes (iloc)
+first_3_rows = employee_df.iloc[:3]
+
+# 3. Department = Marketing (loc)
+marketing = employee_df.loc[employee_df['Department'] == 'Marketing']
+
+# 4. Colonnes Age et Gender pour les 4 premières lignes (iloc)
+age_gender = employee_df.iloc[:4, [2, 3]]
+
+# 5. Salary et Experience pour Gender = Male (loc)
+male_salary_exp = employee_df.loc[
+    employee_df['Gender'] == 'Male', ['Salary', 'Experience']
+]
+
+# 6. Affichage
+print("First 3 rows:\n", first_3_rows)
+print("\nMarketing employees:\n", marketing)
+print("\nAge & Gender (first 4 rows):\n", age_gender)
+print("\nMale Salary & Experience:\n", male_salary_exp)
